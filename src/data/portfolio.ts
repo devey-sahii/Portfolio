@@ -1,6 +1,8 @@
 export interface NavItem {
+  id: string;
   label: string;
   href: string;
+  icon: string;
 }
 
 export interface StatItem {
@@ -52,19 +54,13 @@ export interface ChannelItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Expertise', href: '#expertise' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Achievements', href: '#achievements' },
-  { label: 'Contact', href: '#contact' },
+  { id: 'home', label: 'HOME', href: '#home', icon: 'home' },
+  { id: 'about', label: 'PROFILE', href: '#about', icon: 'person' },
+  { id: 'expertise', label: 'SKILLS', href: '#expertise', icon: 'code' },
+  { id: 'projects', label: 'PROJECTS', href: '#projects', icon: 'folder_open' },
+  { id: 'experience', label: 'EXPERIENCE', href: '#experience', icon: 'work_outline' },
+  { id: 'contact', label: 'CONTACT', href: '#contact', icon: 'mail' },
 ];
-
-export const HERO_PORTRAIT = {
-  src: 'https://lh3.googleusercontent.com/aida/ALJJyrBQXoaSPksKErkOPLW5_btmV7GU1Fm9C_uOlnDMP0163KSBnelHuATkDoy0rqy2p34q4SRsfNUcciIFt7pPT4BRz2-97mDkw0Ve5R9LLiW1ez5fdlXK8cUmdZz2XltnfL1_D2lw98YVPZJa-D1wXRVs_FR_N4zO1SYDqtGo0SRj8hGP-oSIQ7Ecg16iammZaaF_-8LaI8-xZqVzNPdzYPXdou5vfW6UEqtlNylN9vNn_Ytl6AsTXTs_',
-  alt: 'Editorial portrait of Sahina Parveen, software developer and UI/UX designer',
-};
 
 export const ABOUT_STATS: StatItem[] = [
   { value: '[ — ]', label: 'Projects built', accentColor: 'accent' },

@@ -1,6 +1,88 @@
+@font-face {
+  font-family: 'Bolding Script';
+  src:
+    url('./assets/fonts/Bolding Script.otf') format('opentype'),
+    url('./assets/fonts/Bolding Script.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brithany Calligraphy';
+  src:
+    url('./assets/fonts/Brithany Calligraphy.otf') format('opentype'),
+    url('./assets/fonts/Brithany Calligraphy.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --color-crimson: 166 79 104;
+  --color-blush: 166 79 104;
+  --color-pink: 166 79 104;
+  --color-pink-hover: 143 61 87;
+  --color-pink-surface: 248 233 238;
+  --color-lime: 166 79 104;
+  --color-surface: 245 240 230;
+  --color-on-surface: 24 22 20;
+  --color-surface-container: 237 230 216;
+  --color-surface-container-high: 228 219 200;
+  --color-on-surface-variant: 92 86 78;
+  --color-primary: 166 79 104;
+  --color-on-primary: 255 255 255;
+  --color-accent: 166 79 104;
+  --color-on-accent: 255 255 255;
+  --color-accent-container: 248 233 238;
+  --color-on-accent-container: 143 61 87;
+  --color-secondary: 143 61 87;
+  --color-on-secondary: 255 255 255;
+  --color-border-subtle: 221 212 195;
+  --color-outline: 181 170 150;
+  --color-outline-variant: 221 212 195;
+  --color-success: 166 79 104;
+  --color-on-success: 255 255 255;
+  --nav-active-color: #a64f68;
+  --nav-hover-color: #F6A0AA;
+  --hover-pink-bg: #F6A0AA;
+  --hover-pink-text: #171313;
+  --hover-pink-border: #F6A0AA;
+  --hover-pink-shadow: 0 6px 18px -4px rgba(246, 160, 170, 0.32);
+}
+
+.dark {
+  --color-crimson: 203 14 49;
+  --color-blush: 191 132 147;
+  --color-pink: 191 132 147;
+  --color-pink-hover: 214 160 174;
+  --color-pink-surface: 34 24 28;
+  --color-lime: 186 214 44;
+  --color-surface: 13 13 13;
+  --color-on-surface: 245 245 240;
+  --color-surface-container: 21 21 21;
+  --color-surface-container-high: 28 28 28;
+  --color-on-surface-variant: 161 161 161;
+  --color-primary: 203 14 49;
+  --color-on-primary: 255 255 255;
+  --color-accent: 186 214 44;
+  --color-on-accent: 13 13 13;
+  --color-accent-container: 65 0 8;
+  --color-on-accent-container: 253 162 172;
+  --color-secondary: 253 162 172;
+  --color-on-secondary: 13 13 13;
+  --color-border-subtle: 41 41 41;
+  --color-outline: 82 82 82;
+  --color-outline-variant: 41 41 41;
+  --color-success: 186 214 44;
+  --color-on-success: 13 13 13;
+  --nav-active-color: #B7D92B;
+  --nav-hover-color: #C9E85A;
+}
 
 .material-symbols-outlined {
   display: inline-block;
@@ -18,35 +100,173 @@
   display: none !important;
 }
 
-/* Subtle nav underline animation */
-.nav-link {
+/* Floating glassmorphism outer navbar container */
+.glass-navbar {
+  background-color: rgba(245, 240, 230, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(24, 22, 20, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 12px 32px -8px rgba(24, 22, 20, 0.12);
+}
+
+.dark .glass-navbar {
+  background-color: rgba(15, 15, 18, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 32px -8px rgba(0, 0, 0, 0.45);
+}
+
+/* Transparent glassmorphism circular icon buttons */
+.glass-button {
+  background-color: rgba(245, 240, 230, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(24, 22, 20, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 20px -6px rgba(24, 22, 20, 0.12);
+}
+
+.dark .glass-button {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 20px -6px rgba(0, 0, 0, 0.45);
+}
+
+/* Theme-aware navbar active & hover colours */
+.nav-item-active,
+.nav-label-active {
+  color: var(--nav-active-color);
+}
+
+.nav-item-inactive {
+  color: rgb(var(--color-on-surface-variant));
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .nav-item-inactive:hover,
+  .nav-menu-toggle:hover {
+    color: var(--nav-hover-color);
+  }
+
+  :root:not(.dark) .nav-item-inactive:hover,
+  :root:not(.dark) .nav-menu-toggle:hover {
+    color: var(--hover-pink-text);
+  }
+}
+
+.nav-item-inactive:focus-visible,
+.nav-menu-toggle:focus-visible {
+  color: var(--nav-hover-color);
+}
+
+.nav-gliding-underline {
+  background-color: var(--nav-active-color);
+}
+
+.nav-active-border {
+  border-color: var(--nav-active-color);
+}
+
+/* Subtle hover underline for inactive navbar icons */
+.nav-hover-underline {
   position: relative;
 }
 
-.nav-link::after {
+.nav-hover-underline::after {
   content: '';
   position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 1px;
-  background-color: #bad62c;
+  left: 20%;
+  right: 20%;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--nav-hover-color);
   transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.nav-link:hover::after,
-.nav-link:focus-visible::after {
+@media (hover: hover) and (pointer: fine) {
+  .nav-hover-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.nav-hover-underline:focus-visible::after {
   transform: scaleX(1);
-  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nav-hover-underline::after,
+  .nav-gliding-underline,
+  .light-hover-pink,
+  .light-hover-pink-text,
+  .light-hover-pink-link,
+  .light-hover-pink-card {
+    transition: none !important;
+  }
+}
+
+/* Light-mode-only soft pink hover refinement */
+:root:not(.dark) .light-hover-pink {
+  transition:
+    background-color 300ms cubic-bezier(0.2, 0, 0, 1),
+    color 300ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 300ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root:not(.dark) .light-hover-pink-text {
+  transition: color 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root:not(.dark) .light-hover-pink:hover {
+  background-color: var(--hover-pink-bg);
+  color: var(--hover-pink-text);
+  border-color: var(--hover-pink-border);
+  box-shadow: var(--hover-pink-shadow);
+}
+
+:root:not(.dark) .light-hover-pink:hover .light-hover-pink-text {
+  color: var(--hover-pink-text);
+}
+
+:root:not(.dark) .light-hover-pink-link {
+  transition:
+    background-color 280ms cubic-bezier(0.2, 0, 0, 1),
+    color 280ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root:not(.dark) .light-hover-pink-link:hover {
+  background-color: var(--hover-pink-bg);
+  color: var(--hover-pink-text);
+  box-shadow: 0 4px 12px -3px rgba(246, 160, 170, 0.3);
+}
+
+:root:not(.dark) .light-hover-pink-card {
+  transition:
+    border-color 300ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root:not(.dark) .light-hover-pink-card:hover {
+  border-color: var(--hover-pink-border);
+  box-shadow: var(--hover-pink-shadow);
 }
 
 /* Subtle technical grid background for hero portrait frame */
 .editorial-grid-bg {
   background-image:
-    linear-gradient(to right, #292929 1px, transparent 1px),
-    linear-gradient(to bottom, #292929 1px, transparent 1px);
+    linear-gradient(to right, rgb(var(--color-border-subtle)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--color-border-subtle)) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -58,7 +278,7 @@
     left: 0;
     width: 24px;
     height: 24px;
-    border: 1px solid #fda2ac;
+    border: 1px solid rgb(var(--color-pink));
     border-radius: 9999px;
     pointer-events: none;
     z-index: 60;
@@ -68,10 +288,99 @@
       opacity 150ms ease-out,
       transform 120ms cubic-bezier(0.2, 0, 0, 1);
   }
+
+  .dark .cursor-ring {
+    border-color: rgb(var(--color-lime));
+  }
 }
 
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (pointer: coarse),
+(prefers-reduced-motion: reduce) {
   .cursor-ring {
     display: none !important;
+  }
+}
+
+/* Restrained editorial scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 500ms cubic-bezier(0.2, 0, 0, 1),
+    transform 500ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* Hero personal name typography */
+.hero-name-sahina {
+  font-family: 'Bolding Script';
+  color: #000000;
+}
+
+.dark .hero-name-sahina {
+  color: rgb(var(--color-on-surface));
+}
+
+.hero-name-parveen {
+  font-family: 'Brithany Calligraphy';
+  color: rgb(var(--color-accent));
+}
+
+/* Pronounced vertical floating motion for AI Agent trigger */
+@keyframes ai-agent-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+.ai-agent-float {
+  animation: ai-agent-float 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-agent-float {
+    animation: none;
+  }
+}
+
+/* Typewriter horizontal cursor continuous blink */
+@keyframes typewriter-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  animation: typewriter-blink 0.8s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor {
+    display: none;
+    animation: none;
   }
 }

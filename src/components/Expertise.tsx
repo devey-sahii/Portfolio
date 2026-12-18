@@ -1,22 +1,21 @@
 import { EXPERTISE_ITEMS } from '../data/portfolio';
+import { Reveal } from './Reveal';
 
 export function Expertise() {
   return (
     <section id="expertise" className="border-b border-border-subtle">
       <div className="max-w-6xl mx-auto px-page-margin py-section-sm lg:py-section">
-        <div className="flex flex-col gap-gutter-md mb-gutter-xl">
+        <Reveal className="flex flex-col gap-gutter-md mb-gutter-xl">
           <span className="font-mono text-mono-sm text-accent uppercase">02 — WHAT I DO</span>
           <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface max-w-2xl text-balance">
             Core disciplines across engineering, security, and craft.
           </h2>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
-          {EXPERTISE_ITEMS.map((item) => (
-            <article
-              key={item.index}
-              className="h-full bg-surface-container border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-accent"
-            >
+          {EXPERTISE_ITEMS.map((item, idx) => (
+            <Reveal key={item.index} delayMs={idx * 80} className="h-full">
+              <article className="light-hover-pink-card h-full bg-surface-container border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-accent">
               <div className="flex flex-col gap-gutter-md">
                 <div className="flex items-center justify-between">
                   <span
@@ -45,6 +44,7 @@ export function Expertise() {
                 ))}
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

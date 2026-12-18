@@ -12,10 +12,19 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-C5qGoz0o.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-D13Dwml4.css">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-OetcdCBc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-jitiGRUz.css">
   </head>
-  <body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+  <body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden transition-colors duration-200">
     <div id="root"></div>
   </body>
 </html>

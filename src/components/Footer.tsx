@@ -22,7 +22,7 @@ export function Footer() {
               <a
                 key={item.href}
                 href={item.href}
-                className="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"
+                className="light-hover-pink-link rounded-sm px-2 -mx-2 py-1 -my-1 font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"
               >
                 <span>{item.label}</span>
               </a>
@@ -39,7 +39,7 @@ export function Footer() {
               <a
                 key={channel.label}
                 href={channel.href}
-                className="font-label text-label-md text-on-surface-variant hover:text-accent transition-colors duration-state-change"
+                className="light-hover-pink-link rounded-sm px-2 -mx-2 py-1 -my-1 font-label text-label-md text-on-surface-variant hover:text-pink-hover transition-colors duration-state-change"
               >
                 <span>{channel.label}</span>
               </a>
