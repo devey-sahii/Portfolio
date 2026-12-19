@@ -370,7 +370,7 @@ export function Footer() {
       <footer className="relative md:sticky md:bottom-0 z-0 bg-surface overflow-x-clip transition-colors duration-200 border-t border-border-subtle/70">
         <div
           ref={footerInnerRef}
-          className="w-full page-gutter pt-10 sm:pt-14 lg:pt-16 pb-[max(5.5rem,calc(var(--safe-bottom)+5rem))] md:pb-8 flex flex-col gap-8 sm:gap-10 lg:gap-14 will-change-transform"
+          className="w-full page-gutter pt-24 sm:pt-28 lg:pt-28 pb-[max(5.5rem,calc(var(--safe-bottom)+5rem))] md:pb-8 flex flex-col gap-8 sm:gap-9 lg:gap-10 will-change-transform"
         >
           {/* 1. Main Contact Area — Two-Column Layout */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 lg:gap-12 items-start md:items-end">
@@ -422,7 +422,7 @@ export function Footer() {
           </div>
 
           {/* 2. Oversized Personal Wordmark */}
-          <div className="w-full py-4 sm:py-6 lg:py-8 flex items-center justify-center overflow-visible select-none">
+          <div className="w-full py-3 sm:py-4 lg:py-4 flex items-center justify-center overflow-visible select-none">
             <div
               ref={wordmarkRef}
               onPointerDown={handleWordmarkPointerDown}
