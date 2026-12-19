@@ -11,29 +11,36 @@ export interface StatItem {
   accentColor: 'accent' | 'blush';
 }
 
-export interface ExpertiseItem {
-  index: string;
+export interface SkillItem {
+  name: string;
   icon: string;
-  title: string;
-  description: string;
-  tags: string[];
+}
+
+export interface SkillCategory {
+  id: string;
+  label: string;
+  direction: 'left' | 'right';
+  durationSeconds: number;
+  items: SkillItem[];
 }
 
 export interface ProjectItem {
+  number?: string;
   category: string;
   title: string;
   description: string;
+  contributions: string[];
   image: string;
   imageAlt: string;
   tags: string[];
   liveUrl: string;
-  githubUrl: string;
-  imageFirst: boolean;
+  githubUrl?: string;
 }
 
 export interface ExperienceItem {
   category: string;
   role: string;
+  duration?: string;
   description: string;
   dotVariant: 'filled' | 'accent-outline' | 'outline';
 }
@@ -45,6 +52,9 @@ export interface AchievementItem {
   iconAccent?: boolean;
   title: string;
   subtitle: string;
+  year?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface ChannelItem {
@@ -55,93 +65,108 @@ export interface ChannelItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'HOME', href: '#home', icon: 'home' },
-  { id: 'about', label: 'PROFILE', href: '#about', icon: 'person' },
+  { id: 'about', label: 'ABOUT', href: '#about', icon: 'person' },
+  { id: 'achievements', label: 'ACHIEVEMENTS', href: '#achievements', icon: 'emoji_events' },
+  { id: 'experience', label: 'EXPERIENCE', href: '#experience', icon: 'work_outline' },
   { id: 'expertise', label: 'SKILLS', href: '#expertise', icon: 'code' },
   { id: 'projects', label: 'PROJECTS', href: '#projects', icon: 'folder_open' },
-  { id: 'experience', label: 'EXPERIENCE', href: '#experience', icon: 'work_outline' },
   { id: 'contact', label: 'CONTACT', href: '#contact', icon: 'mail' },
 ];
 
 export const ABOUT_STATS: StatItem[] = [
-  { value: '[ — ]', label: 'Projects built', accentColor: 'accent' },
-  { value: '[ — ]', label: 'Hackathons participated', accentColor: 'blush' },
-  { value: '[ — ]', label: 'Awards and recognitions', accentColor: 'accent' },
-  { value: '[ — ]', label: 'Technical domains explored', accentColor: 'blush' },
+  { value: '2', label: 'Projects built', accentColor: 'accent' },
+  { value: '5', label: 'Hackathons participated', accentColor: 'blush' },
+  { value: '3', label: 'Awards and recognitions', accentColor: 'accent' },
 ];
 
-export const EXPERTISE_ITEMS: ExpertiseItem[] = [
+export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    index: '01',
-    icon: 'code',
-    title: 'Full-Stack Development',
-    description:
-      'Building responsive web applications and scalable backend services with clean architecture and dependable data flows.',
-    tags: ['React', 'JavaScript', 'TypeScript', 'Node.js', 'MongoDB', 'Firebase'],
+    id: 'cybersecurity',
+    label: '01 — CYBERSECURITY',
+    direction: 'left',
+    durationSeconds: 34,
+    items: [
+      { name: 'Linux', icon: 'linux' },
+      { name: 'Bash / Terminal', icon: 'bash' },
+      { name: 'Computer Networking', icon: 'networking' },
+      { name: 'Nmap', icon: 'nmap' },
+      { name: 'Wireshark', icon: 'wireshark' },
+      { name: 'Burp Suite', icon: 'burp-suite' },
+      { name: 'OWASP', icon: 'owasp' },
+      { name: 'CTF / TryHackMe', icon: 'ctf' },
+    ],
   },
   {
-    index: '02',
-    icon: 'shield_lock',
-    title: 'Cybersecurity',
-    description:
-      'Developing security-first intuition through systems exploration, network analysis, and hands-on Capture The Flag problem-solving.',
-    tags: ['Linux', 'Networking', 'Security Fundamentals', 'Ethical Hacking', 'CTF Exploration'],
+    id: 'frontend',
+    label: '02 — FRONTEND',
+    direction: 'right',
+    durationSeconds: 40,
+    items: [
+      { name: 'HTML5', icon: 'html5' },
+      { name: 'CSS3', icon: 'css3' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'React', icon: 'react' },
+      { name: 'Tailwind CSS', icon: 'tailwindcss' },
+      { name: 'Vite', icon: 'vite' },
+      { name: 'Git', icon: 'git' },
+      { name: 'GitHub', icon: 'github' },
+      { name: 'VS Code', icon: 'vscode' },
+    ],
   },
   {
-    index: '03',
-    icon: 'design_services',
-    title: 'UI/UX Design',
-    description:
-      'Crafting clear information hierarchies, interactive prototypes, and cohesive design systems that translate seamlessly to code.',
-    tags: ['Figma', 'Wireframing', 'Prototyping', 'Design Systems', 'Responsive Interfaces'],
-  },
-  {
-    index: '04',
-    icon: 'terminal',
-    title: 'Software Engineering',
-    description:
-      'Structuring maintainable codebases, designing reliable APIs, and collaborating effectively across product and engineering workflows.',
-    tags: ['Problem-Solving', 'Git', 'APIs', 'Databases', 'Collaborative Dev'],
+    id: 'ui-ux-design',
+    label: '03 — UI/UX DESIGN',
+    direction: 'left',
+    durationSeconds: 36,
+    items: [
+      { name: 'Figma', icon: 'figma' },
+      { name: 'FigJam', icon: 'figjam' },
+      { name: 'Google Stitch', icon: 'stitch' },
+      { name: 'Wireframing', icon: 'wireframing' },
+      { name: 'Prototyping', icon: 'prototyping' },
+      { name: 'Design Systems', icon: 'design-systems' },
+      { name: 'Responsive Design', icon: 'responsive' },
+      { name: 'User Research', icon: 'user-research' },
+      { name: 'Interface Design', icon: 'interface-design' },
+    ],
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    category: 'BACKEND ARCHITECTURE · CIVIC TECH',
-    title: 'Apka Sikayat',
+    number: '01',
+    category: 'FRONTEND ENGINEERING · DIGITAL PRODUCT EXPERIENCE',
+    title: 'SOLLVIN',
     description:
-      'An AI-powered grievance management platform featuring complaint registration, automated departmental routing, real-time status tracking, and geographic insights. Contributed core backend development—structuring APIs, routing workflows, and database schemas.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBvFFGFHHaH8PbdFc3fksiVJ2XiR6xFs0-U-ouxxjIibnBYF-z3qY3dJtgDWdi96LX1KtdZyo2lFutAM5Ov-peE3fjvg_TH1HVDJRc0ctZOxdbC0qJgaglHmwOgGg2qSQavR12IHMiw1fwFFlJE3MOap_2MQJAW5an5BsTzabVj28U0lR1z7L7Z2CHTChbGzGzwwRb-qiXkDYDevLM1HmKt5bGngStdheWH4WmdOCJKdnUtWXjBLciAjLR4dWi7dA',
-    imageAlt: 'Apka Sikayat AI-powered grievance management platform dashboard interface',
-    tags: ['Node.js', 'MongoDB', 'REST APIs', 'AI Routing'],
-    liveUrl: '#projects',
-    githubUrl: '#projects',
-    imageFirst: true,
+      "Designed and developed the frontend of Sollvin's digital presence, translating its brand identity into a responsive, modern web experience. Built structured service showcases, interactive sections and intuitive navigation to communicate the company's digital capabilities and strengthen its online identity.",
+    contributions: [
+      'Frontend Architecture',
+      'Responsive Interface Development',
+      'Interactive UI Components',
+      'Brand-led Digital Experience',
+    ],
+    image: '/images/sollvin-preview.png',
+    imageAlt: 'Sollvin digital product experience website homepage preview',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
+    liveUrl: 'https://www.sollvin.in/',
   },
   {
-    category: 'STARTUP CONCEPT · PRODUCT DESIGN',
-    title: 'Pujo Planner',
+    number: '02',
+    category: 'E-COMMERCE · WEB EXPERIENCE',
+    title: 'ITIKA OPTICS',
     description:
-      'A startup concept focused on improving Puja planning and organization—bringing structured itinerary mapping, route coordination, and group scheduling into a calm, accessible experience. Recognized at Jadavpur University.',
-    image: '/images/pujo-planner.png',
-    imageAlt: 'Pujo Planner itinerary and route planning application interface mockup',
-    tags: ['React', 'UI/UX Design', 'Figma', 'Product Strategy'],
-    liveUrl: '#projects',
-    githubUrl: '#projects',
-    imageFirst: false,
-  },
-  {
-    category: 'RAPID PROTOTYPING · TEAM ENGINEERING',
-    title: 'Hackathon Projects',
-    description:
-      'A collection of rapid-build software prototypes showcasing applied problem-solving, full-stack execution, and collaborative engineering under tight hackathon constraints.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCtHNjlpexvgBYu7SakqNRK-04SOoazp7EkzJE4A0MfEmalURVDDwDf16GsrMwnshCQL6ezLZ6P4QI_GHHmp6VOo0BdCmkfFhXjU_bXtJxS6zlehJFfnGu-UljvjxtyKvBouZTMC-xpAM8fkzzD_zSLv3g2q3L-R8nqUStj3TPwH0zc8rmBhgPchpVCpJuLvXs37fQX8YXW7rlJj6TgIbRFBXPu0ohF8OssP2wD9GGbyxMkclY6Yj6BUC5wOg',
-    imageAlt: 'Hackathon engineering and security analytics workspace interface mockup',
-    tags: ['TypeScript', 'Firebase', 'APIs', 'Open Innovation'],
-    liveUrl: '#projects',
-    githubUrl: '#projects',
-    imageFirst: true,
+      'Designed and built a modern e-commerce storefront for Itika Optics & Time Centre, showcasing eyeglasses, sunglasses, prescription lenses, and luxury watches with product discovery, search, and online eye-test appointment booking.',
+    contributions: [
+      'Storefront UI Architecture',
+      'Product & Category Browsing',
+      'Search & Cart Experience',
+      'Eye Test Booking Flow',
+    ],
+    image: '/images/itika-optics-preview.png',
+    imageAlt: 'Itika Optics & Time Centre e-commerce website homepage preview',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Responsive UI'],
+    liveUrl: 'https://itika-optics.vercel.app/',
   },
 ];
 
@@ -149,27 +174,23 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     category: 'LEADERSHIP · VENTURE',
     role: 'Co-Founder — Sollvin Pvt. Ltd.',
+    duration: '2026 – Present',
     description:
       'Driving product direction, technical architecture, and cross-functional execution from concept to delivery.',
     dotVariant: 'filled',
   },
   {
-    category: 'ENGINEERING · COMMUNITY',
-    role: 'Web Development Sub-Core — Club of IgniteX',
+    category: 'EDITORIAL · COMMUNITY',
+    role: 'Content Wing Subcore — RCC Talkies',
+    duration: '2026 – Present',
     description:
-      'Collaborating on web initiatives, mentoring peers on modern frontend and backend workflows, and shipping community platforms.',
+      'Leading content strategy, editorial direction, and community storytelling across events and publications.',
     dotVariant: 'accent-outline',
   },
   {
-    category: 'TECHNICAL · EXPLORATION',
-    role: 'Blockchain Sub-Core — RCC Talkies',
-    description:
-      'Exploring decentralized architectures, contributing to technical discussions, and coordinating hands-on sessions.',
-    dotVariant: 'outline',
-  },
-  {
     category: 'COMMUNICATION · EDITORIAL',
-    role: 'Content Wing — RCC Talkies',
+    role: 'Content Wing, Editorial Team — RCC Talkies',
+    duration: '2025 – 2026',
     description:
       'Shaping technical narratives, editorial copy, and clear communication for events and community publications.',
     dotVariant: 'outline',
@@ -178,54 +199,66 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
-    badge: '1st Place',
-    badgeVariant: 'primary-container',
-    icon: 'emoji_events',
-    iconAccent: true,
-    title: 'Kritanj Techno Management Fest',
-    subtitle: 'Business Pitch',
-  },
-  {
-    badge: '1st Place',
-    badgeVariant: 'primary-container',
-    icon: 'emoji_events',
-    iconAccent: true,
-    title: 'UI-Phoria',
-    subtitle: 'UI/UX Redesign',
-  },
-  {
     badge: '3rd Place',
     badgeVariant: 'accent',
     icon: 'military_tech',
-    title: 'Codeflow',
-    subtitle: 'Open Innovation',
+    iconAccent: true,
+    title: 'Codeflow — SHREY',
+    subtitle: "Open Innovation Track, St. Thomas' College of Engineering",
+    image: '/Achievements/Codeflow.jpeg',
+    imageAlt: "3rd Place at Codeflow — SHREY Open Innovation Track, St. Thomas' College of Engineering",
+  },
+  {
+    badge: 'Runner-up',
+    badgeVariant: 'primary-container',
+    icon: 'emoji_events',
+    iconAccent: true,
+    title: 'Deadline Diaries',
+    subtitle: 'Loreto College',
+    image: '/Achievements/Deadline Diaries.jpg',
+    imageAlt: 'Runner-up trophy for Deadline Diaries at Loreto College',
   },
   {
     badge: 'Top 20',
     badgeVariant: 'neutral',
     icon: 'verified',
-    title: 'Codeflow — Chakravyuh 2.0',
-    subtitle: 'Competitive Engineering & Problem Solving',
+    title: 'Hack to Hire Ideathon',
+    subtitle: 'GDG On Campus FIEM',
+    image: '/Achievements/Hack-to-Hire Ideathon.png',
+    imageAlt: 'Hack to Hire Ideathon certificate hosted by GDG On Campus FIEM',
   },
   {
-    badge: 'Startup Idea',
-    badgeVariant: 'neutral',
-    icon: 'lightbulb',
-    title: 'Syncronicity 2.0',
-    subtitle: 'Jadavpur University Startup Idea',
-  },
-  {
-    badge: 'Recognition',
-    badgeVariant: 'neutral',
+    badge: 'Top 100 Performer',
+    badgeVariant: 'accent',
     icon: 'workspace_premium',
-    title: 'Pujo Planner',
-    subtitle: 'Jadavpur University Startup Idea Recognition',
+    title: 'Study Jam – Google Cloud',
+    subtitle: 'GDG on Campus RCCIIT',
+    image: '/Achievements/Top 100 Studyjam.png',
+    imageAlt: 'Top 100 Performer certificate for Study Jam – Google Cloud by GDG on Campus RCCIIT',
+  },
+  {
+    badge: 'Participant',
+    badgeVariant: 'neutral',
+    icon: 'code',
+    title: 'Webverse',
+    subtitle: 'GDG On Campus RCCIIT',
+    image: '/Achievements/Webverse.png',
+    imageAlt: 'Webverse certificate organized by GDG On Campus RCCIIT',
+  },
+  {
+    badge: 'Participant',
+    badgeVariant: 'neutral',
+    icon: 'terminal',
+    title: 'Cipher 8.0',
+    subtitle: 'RCC Techz, RCCIIT',
+    image: '/Achievements/Cipher.png',
+    imageAlt: 'Cipher 8.0 certificate organized by RCC Techz, RCCIIT',
   },
 ];
 
 export const CONTACT_CHANNELS: ChannelItem[] = [
-  { label: 'Email', href: '#contact', primary: true },
-  { label: 'LinkedIn', href: '#contact' },
-  { label: 'GitHub', href: '#contact' },
-  { label: 'Instagram', href: '#contact' },
+  { label: 'Email', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sahina.parveen2505@gmail.com' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sahina-parveen-522a41396/' },
+  { label: 'GitHub', href: 'https://github.com/devey-sahii' },
+  { label: 'Instagram', href: 'https://www.instagram.com/gentlestorm__/' },
 ];

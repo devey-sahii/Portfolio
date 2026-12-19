@@ -18,7 +18,9 @@ export function Contact() {
             </p>
             <div className="pt-gutter-sm">
               <a
-                href="#contact"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=sahina.parveen2505@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="light-hover-pink inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-primary text-on-primary rounded-sm font-label transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <span className="text-label-lg">Start a Conversation ↗</span>
@@ -28,27 +30,32 @@ export function Contact() {
 
           {/* Direct Channels */}
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-sm">
-            {CONTACT_CHANNELS.map((channel) => (
-              <a
-                key={channel.label}
-                href={channel.href}
-                className="group bg-transparent border border-border-subtle rounded p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <span className="font-title text-title-md text-on-surface transition-colors duration-state-change ease-state-change group-hover:text-accent">
-                  {channel.label}
-                </span>
-                <span
-                  className={`material-symbols-outlined text-title-md transition-colors duration-state-change ease-state-change ${
-                    channel.primary
-                      ? 'text-accent'
-                      : 'text-on-surface-variant group-hover:text-accent'
-                  }`}
-                  aria-hidden="true"
+            {CONTACT_CHANNELS.map((channel) => {
+              const isExternal = channel.href.startsWith('http');
+              return (
+                <a
+                  key={channel.label}
+                  href={channel.href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  className="group bg-transparent border border-border-subtle rounded p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  arrow_outward
-                </span>
-              </a>
-            ))}
+                  <span className="font-title text-title-md text-on-surface transition-colors duration-state-change ease-state-change group-hover:text-accent">
+                    {channel.label}
+                  </span>
+                  <span
+                    className={`material-symbols-outlined text-title-md transition-colors duration-state-change ease-state-change ${
+                      channel.primary
+                        ? 'text-accent'
+                        : 'text-on-surface-variant group-hover:text-accent'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    arrow_outward
+                  </span>
+                </a>
+              );
+            })}
           </div>
           </div>
         </Reveal>

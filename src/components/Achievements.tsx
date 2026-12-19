@@ -1,49 +1,96 @@
-import { ACHIEVEMENTS, type AchievementItem } from '../data/portfolio';
-import { Reveal } from './Reveal';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef } from 'react';
+import { useSmoothScroll } from '../context/SmoothScrollContext';
+import { ACHIEVEMENTS } from '../data/portfolio';
+import { AchievementAccordionGallery } from './AchievementAccordionGallery';
 
-const BADGE_CLASSES: Record<AchievementItem['badgeVariant'], string> = {
-  'primary-container': 'bg-accent-container text-on-accent-container',
-  accent: 'bg-surface text-accent',
-  neutral: 'bg-surface text-on-surface',
-};
+gsap.registerPlugin(ScrollTrigger);
 
 export function Achievements() {
-  return (
-    <section id="achievements" className="border-b border-border-subtle">
-      <div className="max-w-6xl mx-auto px-page-margin py-section-sm lg:py-section">
-        <Reveal className="flex flex-col gap-gutter-md mb-gutter-xl">
-          <span className="font-mono text-mono-sm text-accent uppercase">05 — RECOGNITION</span>
-          <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface max-w-2xl text-balance">
-            Achievements &amp; Recognition
-          </h2>
-        </Reveal>
+  const sectionRef = useRef<HTMLElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const galleryWrapRef = useRef<HTMLDivElement>(null);
+  const { prefersReducedMotion } = useSmoothScroll();
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-          {ACHIEVEMENTS.map((item, idx) => (
-            <Reveal key={`${item.title}-${item.subtitle}`} delayMs={idx * 70} className="h-full">
-              <article className="light-hover-pink-card h-full bg-surface-container border border-border-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-accent">
-              <div className="flex items-center justify-between gap-gutter-sm">
-                <span
-                  className={`inline-flex items-center px-gutter-sm py-gutter-xs border border-border-subtle rounded-sm font-mono text-mono-sm ${BADGE_CLASSES[item.badgeVariant]}`}
-                >
-                  {item.badge}
-                </span>
-                <span
-                  className={`material-symbols-outlined text-title-lg ${
-                    item.iconAccent ? 'text-accent' : 'text-on-surface-variant'
-                  }`}
-                  aria-hidden="true"
-                >
-                  {item.icon}
-                </span>
-              </div>
-              <div className="flex flex-col gap-gutter-xs">
-                <h3 className="font-headline text-headline-sm text-on-surface">{item.title}</h3>
-                <p className="font-body text-body-md text-on-surface-variant">{item.subtitle}</p>
-              </div>
-            </article>
-            </Reveal>
-          ))}
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      if (headerRef.current) {
+        gsap.fromTo(
+          headerRef.current.children,
+          { y: 20, opacity: 0.2 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.12,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: headerRef.current,
+              start: 'top 92%',
+              end: 'top 58%',
+              scrub: 0.55,
+            },
+          }
+        );
+      }
+
+      if (galleryWrapRef.current) {
+        gsap.fromTo(
+          galleryWrapRef.current,
+          { y: 28, scale: 0.97, opacity: 0.3 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: galleryWrapRef.current,
+              start: 'top 92%',
+              end: 'top 44%',
+              scrub: 0.55,
+            },
+          }
+        );
+      }
+
+      if (innerRef.current) {
+        gsap.to(innerRef.current, {
+          y: -18,
+          opacity: 0.45,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'bottom 38%',
+            end: 'bottom top',
+            scrub: 0.5,
+          },
+        });
+      }
+    }, section);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
+
+  return (
+    <section ref={sectionRef} id="achievements" className="border-b border-border-subtle overflow-x-clip">
+      <div ref={innerRef} className="will-change-transform">
+        <div className="w-full page-gutter pt-section-sm lg:pt-section">
+          <div ref={headerRef} className="flex flex-col gap-gutter-md mb-gutter-xl">
+            <span className="font-mono text-mono-sm text-accent uppercase">02 — RECOGNITION</span>
+            <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface max-w-2xl text-balance">
+              Achievements &amp; Recognition
+            </h2>
+          </div>
+        </div>
+
+        <div className="w-full page-gutter pb-section-sm lg:pb-section">
+          <div ref={galleryWrapRef} className="will-change-transform">
+            <AchievementAccordionGallery items={ACHIEVEMENTS} />
+          </div>
         </div>
       </div>
     </section>

@@ -199,7 +199,9 @@ export function OrbitalSphere({ className = '' }: OrbitalSphereProps) {
     const widthSegs = isMobileViewport() || lowCoreDevice ? 68 : 108;
     const heightSegs = isMobileViewport() || lowCoreDevice ? 48 : 76;
 
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const pixelRatio = isMobileViewport()
+      ? Math.min(window.devicePixelRatio || 1, 1.5)
+      : Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setClearColor(0x000000, 0);
@@ -415,9 +417,33 @@ export function OrbitalSphere({ className = '' }: OrbitalSphereProps) {
         Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
       const halfWidth = halfHeight * camera.aspect;
 
-      // Fill maximum space inside the wrapper
+      // Adapt scale and vertical position for iPhone SE, portrait phones & short landscape displays
+      const isIphoneSE = window.matchMedia(
+        '(max-width: 375px) and (max-height: 680px)'
+      ).matches;
+      const isPortraitMobile = width < height && width < 768;
+      const isShortLandscape = height < 520;
       const minHalf = Math.min(halfWidth, halfHeight);
-      const scale = minHalf / 2.26;
+      const divisor = isIphoneSE
+        ? 2.55
+        : isPortraitMobile
+          ? 2.02
+          : isShortLandscape
+            ? 2.2
+            : 2.26;
+      const scale = minHalf / divisor;
+
+      basePosition.y = isIphoneSE
+        ? 0.02
+        : isPortraitMobile
+          ? 0.08
+          : isShortLandscape
+            ? 0.04
+            : 0.12;
+
+      orbits.forEach((orbit, idx) => {
+        orbit.group.visible = !isIphoneSE || idx < 7;
+      });
 
       rootGroup.scale.setScalar(scale);
       rootGroup.position.set(basePosition.x, basePosition.y, 0);
