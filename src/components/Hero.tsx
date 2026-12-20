@@ -140,7 +140,7 @@ export function Hero() {
                   className="hero-se-cta light-hover-pink inline-flex items-center justify-between gap-3 min-h-[40px] w-fit max-w-full px-5 py-2.5 bg-accent text-on-accent rounded-full font-display font-semibold tracking-wide transition-colors duration-state-change ease-state-change hover:bg-on-accent-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <span className="hero-se-cta-text font-oswald text-[13.5px] leading-4">EXPLORE WORKS</span>
-                  <span className="hero-se-cta-arrow text-sm" aria-hidden="true">↗</span>
+                  <span className="hero-se-cta-arrow text-sm" aria-hidden="true">↘</span>
                 </a>
 
                 <div className="hero-se-only-socials hidden items-center" aria-label="Social links">
