@@ -17,7 +17,10 @@ gsap.registerPlugin(ScrollTrigger);
 interface SmoothScrollContextValue {
   activeSection: string;
   prefersReducedMotion: boolean;
-  scrollTo: (target: string | number | HTMLElement, options?: { offset?: number; immediate?: boolean }) => void;
+  scrollTo: (
+    target: string | number | HTMLElement,
+    options?: { offset?: number; immediate?: boolean; duration?: number }
+  ) => void;
   setActiveSection: (id: string) => void;
   pause: () => void;
   resume: () => void;
@@ -189,7 +192,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const scrollTo = useCallback(
     (
       target: string | number | HTMLElement,
-      options?: { offset?: number; immediate?: boolean }
+      options?: { offset?: number; immediate?: boolean; duration?: number }
     ) => {
       const lenis = lenisRef.current;
       if (!lenis || prefersReducedMotion) {
@@ -208,7 +211,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       lenis.scrollTo(target, {
         offset: options?.offset ?? 0,
         immediate: options?.immediate ?? false,
-        duration: 1.15,
+        duration: options?.duration ?? 1.15,
         easing: (t) => 1 - Math.pow(1 - t, 4),
       });
     },

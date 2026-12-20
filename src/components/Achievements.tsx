@@ -18,7 +18,8 @@ export function Achievements() {
     const section = sectionRef.current;
     if (!section || prefersReducedMotion) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 640px)', () => {
       if (headerRef.current) {
         gsap.fromTo(
           headerRef.current.children,
@@ -70,14 +71,14 @@ export function Achievements() {
           },
         });
       }
-    }, section);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [prefersReducedMotion]);
 
   return (
     <section ref={sectionRef} id="achievements" className="border-b border-border-subtle overflow-x-clip">
-      <div ref={innerRef} className="will-change-transform">
+      <div ref={innerRef} className="sm:will-change-transform">
         <div className="w-full page-gutter pt-section-sm lg:pt-section">
           <div ref={headerRef} className="flex flex-col gap-gutter-md mb-gutter-xl">
             <span className="font-mono text-mono-sm text-accent uppercase">02 — RECOGNITION</span>
@@ -88,7 +89,7 @@ export function Achievements() {
         </div>
 
         <div className="w-full page-gutter pb-section-sm lg:pb-section">
-          <div ref={galleryWrapRef} className="will-change-transform">
+          <div ref={galleryWrapRef} className="sm:will-change-transform">
             <AchievementAccordionGallery items={ACHIEVEMENTS} />
           </div>
         </div>

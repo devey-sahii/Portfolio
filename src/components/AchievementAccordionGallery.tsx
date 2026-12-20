@@ -36,37 +36,41 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const isPointerInteractionRef = useRef(false);
   const galleryRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
   const { pause, resume, prefersReducedMotion } = useSmoothScroll();
 
-  // Scroll-driven one-by-one accordion progression on mobile & tablets (desktop untouched)
+  // Mobile (<640px): sticky stacking + ScrollTrigger scrub entrance (mirrors Projects.tsx).
+  // Tablet/iPad & Desktop (>=640px): interactive horizontal accordion (tap/click/hover/focus).
   useEffect(() => {
-    if (typeof window === 'undefined' || prefersReducedMotion || items.length <= 1) return;
+    if (typeof window === 'undefined' || prefersReducedMotion) return;
 
-    const isDesktop =
-      window.matchMedia?.('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches ??
-      false;
-    if (isDesktop) return;
+    const mm = gsap.matchMedia();
 
-    const galleryEl = galleryRef.current;
-    if (!galleryEl) return;
+    mm.add('(max-width: 639px)', () => {
+      itemRefs.current.forEach((cardEl, idx) => {
+        const contentEl = contentRefs.current[idx];
+        if (!cardEl || !contentEl) return;
 
-    let lastStep = -1;
-    const trigger = ScrollTrigger.create({
-      trigger: galleryEl,
-      start: 'top 72%',
-      end: 'bottom 32%',
-      onUpdate: (self) => {
-        const nextStep = Math.min(items.length - 1, Math.floor(self.progress * items.length));
-        if (nextStep !== lastStep) {
-          lastStep = nextStep;
-          setActiveIndex(nextStep);
-        }
-      },
+        gsap.fromTo(
+          contentEl,
+          { y: 22, opacity: 0.3 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: cardEl,
+              start: 'top bottom',
+              end: 'top 25%',
+              scrub: 0.5,
+            },
+          }
+        );
+      });
     });
 
-    return () => {
-      trigger.kill();
-    };
+    return () => mm.revert();
   }, [items.length, prefersReducedMotion]);
 
   useEffect(() => {
@@ -114,6 +118,9 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
         return (
           <button
             key={`${item.title}-${item.subtitle}`}
+            ref={(el) => {
+              itemRefs.current[idx] = el;
+            }}
             type="button"
             aria-expanded={isActive}
             onPointerDown={() => {
@@ -121,7 +128,11 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
             }}
             onClick={() => {
               isPointerInteractionRef.current = false;
-              if (isActive && hasImage) {
+              const isMobileView =
+                typeof window !== 'undefined' &&
+                window.matchMedia?.('(max-width: 639px)').matches;
+
+              if ((isActive || isMobileView) && hasImage) {
                 setLightboxIndex(idx);
               } else {
                 setActiveIndex(idx);
@@ -139,10 +150,11 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
               }
               setActiveIndex(idx);
             }}
-            className={`group relative min-w-0 min-h-0 overflow-hidden text-left rounded-lg border bg-surface-container transition-[flex-grow,height,border-color,box-shadow] duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${isActive
-                ? `h-[272px] min-[420px]:h-[256px] sm:h-auto sm:flex-[6_1_0%] lg:flex-[5.2_1_0%] border-accent light-hover-pink-card shadow-sm ${hasImage ? 'cursor-zoom-in' : ''
-                }`
-                : 'h-14 sm:h-auto sm:flex-[1_1_0%] border-border-subtle hover:border-accent/60'
+            style={{ zIndex: idx + 1 }}
+            className={`group sticky top-20 sm:relative sm:top-auto min-w-0 min-h-0 overflow-hidden text-left rounded-lg border bg-surface-container shadow-[0_-16px_32px_rgba(24,22,20,0.06)] dark:shadow-[0_-24px_48px_rgba(0,0,0,0.85)] sm:shadow-none transition-[flex-grow,height,border-color,box-shadow] duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface max-sm:h-[272px] max-[419px]:h-[272px] max-sm:min-[420px]:h-[256px] ${hasImage ? 'max-sm:cursor-zoom-in' : ''} ${isActive
+              ? `sm:h-auto sm:flex-[6_1_0%] lg:flex-[5.2_1_0%] border-accent light-hover-pink-card sm:shadow-sm ${hasImage ? 'cursor-zoom-in' : ''
+              }`
+              : 'max-sm:border-accent/40 sm:h-auto sm:flex-[1_1_0%] border-border-subtle hover:border-accent/60'
               }`}
           >
             {/* Visual / Image Layer */}
@@ -153,14 +165,14 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
                   alt={item.imageAlt ?? item.title}
                   onError={() => handleImageError(idx)}
                   loading={idx === 0 ? 'eager' : 'lazy'}
-                  className={`absolute inset-0 w-full h-full object-cover transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isActive ? 'scale-100' : 'scale-105 group-hover:scale-[1.03]'
+                  className={`absolute inset-0 w-full h-full object-cover transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isActive ? 'scale-100' : 'max-sm:scale-100 scale-105 group-hover:scale-[1.03]'
                     }`}
                 />
                 <div
                   aria-hidden="true"
                   className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${isActive
-                      ? 'bg-gradient-to-t from-surface/95 via-surface/55 to-surface/15 opacity-100'
-                      : 'bg-surface/45 opacity-90 group-hover:opacity-75'
+                    ? 'bg-gradient-to-t from-surface/95 via-surface/55 to-surface/15 opacity-100'
+                    : 'max-sm:bg-gradient-to-t max-sm:from-surface/95 max-sm:via-surface/55 max-sm:to-surface/15 max-sm:opacity-100 bg-surface/45 opacity-90 group-hover:opacity-75'
                     }`}
                 />
               </>
@@ -171,11 +183,11 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
               >
                 <div className="editorial-grid-bg absolute inset-0 opacity-45" />
                 <div
-                  className={`absolute -right-8 -top-8 w-44 h-44 rounded-full bg-accent/10 blur-2xl transition-opacity duration-500 motion-reduce:transition-none ${isActive ? 'opacity-100' : 'opacity-30'
+                  className={`absolute -right-8 -top-8 w-44 h-44 rounded-full bg-accent/10 blur-2xl transition-opacity duration-500 motion-reduce:transition-none ${isActive ? 'opacity-100' : 'max-sm:opacity-100 opacity-30'
                     }`}
                 />
                 <span
-                  className={`pointer-events-none select-none absolute right-5 top-4 font-headline font-bold leading-none text-on-surface/[0.05] transition-all duration-500 motion-reduce:transition-none ${isActive ? 'text-[88px] sm:text-[116px] opacity-100' : 'text-[56px] opacity-0'
+                  className={`pointer-events-none select-none absolute right-5 top-4 font-headline font-bold leading-none text-on-surface/[0.05] transition-all duration-500 motion-reduce:transition-none ${isActive ? 'text-[88px] sm:text-[116px] opacity-100' : 'max-sm:text-[88px] max-sm:opacity-100 text-[56px] opacity-0'
                     }`}
                 >
                   {indexLabel}
@@ -207,42 +219,18 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
               </div>
             </div>
 
-            {/* Collapsed Preview (Mobile horizontal bar) */}
-            <div
-              className={`flex sm:hidden absolute inset-0 items-center justify-between gap-3 px-4 transition-opacity duration-200 motion-reduce:transition-none ${isActive ? 'opacity-0 pointer-events-none' : 'opacity-100 delay-100'
-                }`}
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="font-mono text-mono-xs text-on-surface-variant shrink-0">
-                  {indexLabel}
-                </span>
-                <span
-                  className={`material-symbols-outlined text-title-md shrink-0 ${item.iconAccent ? 'text-accent' : 'text-on-surface-variant'
-                    }`}
-                  aria-hidden="true"
-                >
-                  {item.icon}
-                </span>
-                <span className="font-headline text-title-md text-on-surface truncate">
-                  {item.title}
-                </span>
-              </div>
-              <span
-                className={`shrink-0 inline-flex items-center px-2 py-0.5 border border-border-subtle rounded-sm font-mono text-mono-xs ${BADGE_CLASSES[item.badgeVariant]}`}
-              >
-                {item.badge}
-              </span>
-            </div>
-
             {/* Expanded Content */}
             <div
-              className={`relative z-10 h-full w-full flex flex-col justify-between p-4 sm:p-6 lg:p-8 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isActive ? 'opacity-100 delay-100' : 'opacity-0 pointer-events-none delay-0'
+              ref={(el) => {
+                contentRefs.current[idx] = el;
+              }}
+              className={`relative z-10 h-full w-full flex flex-col justify-between p-4 sm:p-6 lg:p-8 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isActive ? 'opacity-100 delay-100' : 'max-sm:opacity-100 max-sm:pointer-events-auto opacity-0 pointer-events-none delay-0'
                 }`}
             >
               <div
                 className={`flex items-center justify-between gap-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isActive
-                    ? 'opacity-100 translate-y-0 delay-100'
-                    : 'opacity-0 -translate-y-3 delay-0'
+                  ? 'opacity-100 translate-y-0 delay-100'
+                  : 'max-sm:opacity-100 max-sm:translate-y-0 opacity-0 -translate-y-3 delay-0'
                   }`}
               >
                 <div className="flex items-center gap-2.5">
@@ -271,7 +259,7 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
                   className={`material-symbols-outlined text-headline-md w-fit transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${item.iconAccent ? 'text-accent' : 'text-on-surface-variant'
                     } ${isActive
                       ? 'opacity-100 translate-y-0 delay-150'
-                      : 'opacity-0 translate-y-6 delay-0'
+                      : 'max-sm:opacity-100 max-sm:translate-y-0 opacity-0 translate-y-6 delay-0'
                     }`}
                   aria-hidden="true"
                 >
@@ -279,16 +267,16 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
                 </span>
                 <h3
                   className={`font-headline text-headline-sm sm:text-headline-md text-on-surface text-balance transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isActive
-                      ? 'opacity-100 translate-y-0 delay-200'
-                      : 'opacity-0 translate-y-7 delay-0'
+                    ? 'opacity-100 translate-y-0 delay-200'
+                    : 'max-sm:opacity-100 max-sm:translate-y-0 opacity-0 translate-y-7 delay-0'
                     }`}
                 >
                   {item.title}
                 </h3>
                 <p
                   className={`font-body text-body-md text-on-surface-variant text-pretty transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isActive
-                      ? 'opacity-100 translate-y-0 delay-[260ms]'
-                      : 'opacity-0 translate-y-8 delay-0'
+                    ? 'opacity-100 translate-y-0 delay-[260ms]'
+                    : 'max-sm:opacity-100 max-sm:translate-y-0 opacity-0 translate-y-8 delay-0'
                     }`}
                 >
                   {item.subtitle}

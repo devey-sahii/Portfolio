@@ -271,9 +271,8 @@ export function Experience() {
                 return (
                   <li
                     key={item.role}
-                    className={`relative flex items-start gap-gutter-md md:gap-gutter-xl ${
-                      isLast ? '' : 'pb-gutter-xl'
-                    }`}
+                    className={`relative flex items-start gap-gutter-md md:gap-gutter-xl ${isLast ? '' : 'pb-gutter-xl'
+                      }`}
                   >
                     {/* Center timeline marker aligned with this entry */}
                     <div className="w-6 md:w-12 shrink-0 flex justify-center pt-[6px]">
@@ -282,36 +281,31 @@ export function Experience() {
                           markerRefs.current[idx] = el;
                         }}
                         aria-hidden="true"
-                        className={`relative z-10 flex items-center justify-center w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ease-state-change ${
-                          isActive
+                        className={`relative z-10 flex items-center justify-center w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ease-state-change ${isActive
                             ? 'bg-pink border-pink dark:bg-lime dark:border-lime scale-110 ring-4 ring-pink/15 dark:ring-lime/15'
                             : 'bg-surface border-outline/60 scale-100 ring-0'
-                        }`}
+                          }`}
                       >
                         <span
-                          className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${
-                            isActive ? 'bg-surface' : 'bg-outline/50'
-                          }`}
+                          className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${isActive ? 'bg-surface' : 'bg-outline/50'
+                            }`}
                         />
                       </span>
                     </div>
 
                     {/* Right column experience entry */}
                     <div
-                      className={`flex-1 min-w-0 transition-all duration-500 ease-surface-enter ${
-                        isLast ? '' : 'pb-gutter-lg border-b border-border-subtle/70'
-                      } ${
-                        isActive
+                      className={`flex-1 min-w-0 transition-all duration-500 ease-surface-enter ${isLast ? '' : 'pb-gutter-lg border-b border-border-subtle/70'
+                        } ${isActive
                           ? 'opacity-100 translate-y-0'
                           : 'opacity-55 translate-y-1.5'
-                      }`}
+                        }`}
                     >
                       <div className="flex flex-col gap-gutter-xs">
                         <div className="flex flex-wrap items-center justify-between gap-x-gutter-md gap-y-1">
                           <span
-                            className={`font-mono text-mono-sm uppercase tracking-wider transition-colors duration-300 ${
-                              isActive ? 'text-accent' : 'text-on-surface-variant'
-                            }`}
+                            className={`font-mono text-mono-sm uppercase tracking-wider transition-colors duration-300 ${isActive ? 'text-accent' : 'text-on-surface-variant'
+                              }`}
                           >
                             {item.category}
                           </span>

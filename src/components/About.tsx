@@ -265,7 +265,7 @@ export function About() {
                   <div key={stat.label} className="h-full min-w-0">
                     <div className="h-full bg-surface-container border border-border-subtle rounded p-2.5 sm:p-gutter-md xl:p-gutter-lg flex flex-col items-center justify-center text-center gap-1 sm:gap-gutter-sm">
                       <span
-                        className={`font-display text-[clamp(1.5rem,3.8vw,3rem)] leading-tight font-bold tabular-nums ${stat.accentColor === 'accent' ? 'text-accent' : 'text-blush'
+                        className={`font-display text-[clamp(1.5rem,3.8vw,3rem)] leading-tight font-bold tabular-nums ${stat.accentColor === 'accent' ? 'text-accent' : 'text-blush dark:text-lime'
                           }`}
                       >
                         {stat.value}
