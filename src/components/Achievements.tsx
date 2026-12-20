@@ -81,10 +81,9 @@ export function Achievements() {
       <div ref={innerRef} className="sm:will-change-transform">
         <div className="w-full page-gutter pt-section-sm lg:pt-section">
           <div ref={headerRef} className="flex flex-col gap-gutter-md mb-gutter-xl">
-            <span className="font-mono text-mono-sm text-accent uppercase">02 — RECOGNITION</span>
-            <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface max-w-2xl text-balance">
-              Achievements &amp; Recognition
-            </h2>
+            <span className="font-mono text-mono-sm text-accent uppercase">02 — ACHIEVEMENTS</span>
+            <h2 className="font-cinzel text-display-lg-mobile md:text-[clamp(1.85rem,3.4vw,3rem)] md:whitespace-nowrap text-on-surface">
+              Beyond the Ordinary            </h2>
           </div>
         </div>
 

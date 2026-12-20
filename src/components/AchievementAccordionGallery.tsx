@@ -266,7 +266,7 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
                   {item.icon}
                 </span>
                 <h3
-                  className={`font-headline text-headline-sm sm:text-headline-md text-on-surface text-balance transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isActive
+                  className={`font-oswald tracking-wide text-headline-sm sm:text-headline-md text-on-surface text-balance transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isActive
                     ? 'opacity-100 translate-y-0 delay-200'
                     : 'max-sm:opacity-100 max-sm:translate-y-0 opacity-0 translate-y-7 delay-0'
                     }`}
@@ -274,7 +274,7 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
                   {item.title}
                 </h3>
                 <p
-                  className={`font-body text-body-md text-on-surface-variant text-pretty transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isActive
+                  className={`font-playfair text-body-md text-on-surface-variant text-pretty transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isActive
                     ? 'opacity-100 translate-y-0 delay-[260ms]'
                     : 'max-sm:opacity-100 max-sm:translate-y-0 opacity-0 translate-y-8 delay-0'
                     }`}
@@ -324,10 +324,10 @@ export function AchievementAccordionGallery({ items }: AchievementAccordionGalle
                 >
                   {lightboxItem.badge}
                 </span>
-                <h3 className="font-headline text-headline-sm text-on-surface">
+                <h3 className="font-oswald tracking-wide text-headline-sm text-on-surface">
                   {lightboxItem.title}
                 </h3>
-                <p className="font-body text-body-sm text-on-surface-variant">
+                <p className="font-playfair text-body-sm text-on-surface-variant">
                   {lightboxItem.subtitle}
                 </p>
               </div>

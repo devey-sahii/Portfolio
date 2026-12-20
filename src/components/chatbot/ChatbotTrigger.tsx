@@ -16,7 +16,7 @@ export function ChatbotTrigger() {
             aria-hidden="true"
             className="pointer-events-none select-none absolute right-[calc(100%-4px)] bottom-[96%] flex flex-col items-end"
           >
-            <span className="chatbot-se-bubble glass-button px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl font-body text-[11px] sm:text-sm font-medium leading-tight tracking-normal text-on-surface whitespace-nowrap">
+            <span className="chatbot-se-bubble glass-button px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl font-newsreader text-[11px] sm:text-sm font-medium leading-tight tracking-normal text-on-surface whitespace-nowrap">
               Hey, how can I assist you today?
             </span>
             <span className="glass-button w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full mt-1 sm:mt-1.5 mr-3" />

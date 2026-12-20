@@ -74,9 +74,9 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const ABOUT_STATS: StatItem[] = [
-  { value: '2', label: 'Projects built', accentColor: 'accent' },
-  { value: '5', label: 'Hackathons participated', accentColor: 'blush' },
-  { value: '3', label: 'Awards and recognitions', accentColor: 'accent' },
+  { value: '2', label: 'PROJECTS BUILT', accentColor: 'accent' },
+  { value: '5', label: 'HACKATHONS PARTICIPATED', accentColor: 'blush' },
+  { value: '4', label: 'AWARDS AND RECOGNITIONS', accentColor: 'accent' },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [

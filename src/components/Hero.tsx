@@ -124,12 +124,12 @@ export function Hero() {
             >
               {/* Brief personal introduction */}
               <div className="flex-1 max-w-xl">
-                <p className="hero-se-desc font-body text-[15px] leading-[1.65] sm:text-body-lg text-on-surface-variant text-pretty">
-                  A <strong className="font-semibold text-on-surface">tech enthusiast</strong> passionate about{' '}
-                  <strong className="font-semibold text-on-surface">software development</strong>,{' '}
-                  <strong className="font-semibold text-on-surface">UI/UX design</strong>, and{' '}
-                  <strong className="font-semibold text-on-surface">cybersecurity</strong> — turning creative ideas into{' '}
-                  <span className="font-semibold text-accent">innovative solutions</span> through code and design.
+                <p className="hero-se-desc font-body font-light text-[15px] leading-[1.65] sm:text-body-lg text-on-surface-variant/85 text-pretty">
+                  A <strong className="font-medium text-on-surface/85">tech enthusiast</strong> passionate about{' '}
+                  <strong className="font-medium text-on-surface/85">software development</strong>,{' '}
+                  <strong className="font-medium text-on-surface/85">UI/UX design</strong>, and{' '}
+                  <strong className="font-medium text-on-surface/85">cybersecurity</strong> — turning creative ideas into{' '}
+                  <span className="font-medium text-accent">innovative solutions</span> through code and design.
                 </p>
               </div>
 
@@ -137,10 +137,10 @@ export function Hero() {
               <div className="hero-se-cta-wrap shrink-0 flex flex-col">
                 <a
                   href="#projects"
-                  className="hero-se-cta light-hover-pink inline-flex items-center justify-between gap-gutter-lg min-h-[48px] min-w-[200px] sm:min-w-[216px] w-fit max-w-full px-6 py-3.5 bg-accent text-on-accent rounded-full font-display font-semibold tracking-wide transition-colors duration-state-change ease-state-change hover:bg-on-accent-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="hero-se-cta light-hover-pink inline-flex items-center justify-between gap-3 min-h-[40px] w-fit max-w-full px-5 py-2.5 bg-accent text-on-accent rounded-full font-display font-semibold tracking-wide transition-colors duration-state-change ease-state-change hover:bg-on-accent-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <span className="hero-se-cta-text text-[15px] leading-5">Explore My Work</span>
-                  <span className="hero-se-cta-arrow" aria-hidden="true">→</span>
+                  <span className="hero-se-cta-text font-oswald text-[13.5px] leading-4">EXPLORE WORKS</span>
+                  <span className="hero-se-cta-arrow text-sm" aria-hidden="true">↗</span>
                 </a>
 
                 <div className="hero-se-only-socials hidden items-center" aria-label="Social links">

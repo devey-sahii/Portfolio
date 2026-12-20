@@ -199,10 +199,10 @@ export function Experience() {
               <span className="font-mono text-mono-sm text-accent uppercase">
                 03 — BEYOND THE CODE
               </span>
-              <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              <h2 className="font-cinzel text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
                 Experience &amp; Expertise
               </h2>
-              <p className="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">
+              <p className="font-playfair text-body-md text-on-surface-variant max-w-sm text-pretty">
                 Building products alongside teams—combining technical execution, product thinking,
                 and community leadership.
               </p>
@@ -316,17 +316,17 @@ export function Experience() {
                           )}
                         </div>
 
-                        <h3 className="font-headline text-headline-sm text-on-surface text-balance">
+                        <h3 className="font-oswald tracking-wide text-headline-sm text-on-surface text-balance">
                           {title}
                         </h3>
 
                         {organization && (
-                          <p className="font-title text-title-md text-on-surface-variant">
+                          <p className="font-playfair text-title-md text-on-surface-variant">
                             {organization}
                           </p>
                         )}
 
-                        <p className="font-body text-body-md text-on-surface-variant text-pretty pt-gutter-xs max-w-2xl">
+                        <p className="font-playfair text-body-md text-on-surface-variant text-pretty pt-gutter-xs max-w-2xl">
                           {item.description}
                         </p>
                       </div>

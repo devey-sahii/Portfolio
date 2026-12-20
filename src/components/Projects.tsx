@@ -84,12 +84,12 @@ function ProjectRow({ project, index }: ProjectRowProps) {
               <span className="font-mono text-mono-xs md:text-mono-sm uppercase tracking-wider text-accent">
                 • {project.category}
               </span>
-              <h3 className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase tracking-tight text-on-surface">
+              <h3 className="font-oswald text-headline-lg-mobile md:text-headline-lg uppercase tracking-wide text-on-surface">
                 {project.title}
               </h3>
             </div>
 
-            <p className="font-body text-body-sm sm:text-body-md md:text-body-lg text-on-surface-variant leading-relaxed text-pretty">
+            <p className="font-playfair text-body-sm sm:text-body-md md:text-body-lg text-on-surface-variant leading-relaxed text-pretty">
               {project.description}
             </p>
 
@@ -98,7 +98,7 @@ function ProjectRow({ project, index }: ProjectRowProps) {
                 <span className="font-mono text-mono-xs uppercase tracking-widest text-on-surface-variant/80">
                   MAIN CONTRIBUTIONS
                 </span>
-                <p className="font-body text-body-xs sm:text-body-sm text-on-surface/90 leading-relaxed">
+                <p className="font-newsreader text-body-xs sm:text-body-sm text-on-surface/90 leading-relaxed">
                   {project.contributions.join(' · ')}
                 </p>
               </div>
@@ -121,7 +121,7 @@ function ProjectRow({ project, index }: ProjectRowProps) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full min-h-[44px] px-5 py-2.5 border border-border-subtle bg-surface-container font-label text-label-md text-on-surface hover:border-accent hover:text-accent hover:scale-105 transition-all duration-300"
+                  className="inline-flex items-center gap-2 rounded-full min-h-[44px] px-5 py-2.5 border border-border-subtle bg-surface-container font-oswald tracking-wide text-label-md text-on-surface hover:border-accent hover:text-accent hover:scale-105 transition-all duration-300"
                 >
                   <Github className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>GitHub</span>
@@ -131,7 +131,7 @@ function ProjectRow({ project, index }: ProjectRowProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full min-h-[44px] px-5 py-2.5 border border-accent/60 bg-accent/10 font-label text-label-md text-accent hover:bg-accent hover:text-on-accent hover:scale-105 transition-all duration-300"
+                className="inline-flex items-center gap-2 rounded-full min-h-[44px] px-5 py-2.5 border border-accent/60 bg-accent/10 font-oswald tracking-wide text-label-md text-accent hover:bg-accent hover:text-on-accent hover:scale-105 transition-all duration-300"
               >
                 <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Live Site</span>
@@ -202,7 +202,7 @@ export function Projects() {
       <div className="w-full page-gutter pt-section-sm lg:pt-section pb-8 sm:pb-12">
         <div ref={headerRef} className="flex flex-col gap-gutter-md">
           <span className="font-mono text-mono-sm text-accent uppercase">05 — SELECTED WORK</span>
-          <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface max-w-2xl text-balance">
+          <h2 className="font-cinzel text-[clamp(1.25rem,5.2vw,1.65rem)] md:text-display-lg text-on-surface max-w-2xl text-balance">
             Things I&apos;ve built and contributed to.
           </h2>
         </div>

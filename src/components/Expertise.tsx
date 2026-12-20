@@ -125,7 +125,7 @@ export function Expertise() {
       <div ref={innerRef} className="w-full page-gutter py-section-sm lg:py-section will-change-transform">
         <div ref={headerRef} className="flex flex-col gap-gutter-md mb-gutter-xl">
           <span className="font-mono text-mono-sm text-accent uppercase">04 — SKILLS AND TOOLS</span>
-          <h2 className="font-headline text-headline-lg-mobile md:text-display-lg text-balance max-w-3xl self-center text-center">
+          <h2 className="font-cinzel text-headline-lg-mobile md:text-display-lg text-balance max-w-3xl self-center text-center">
             <span className="block text-on-surface">Everything I work with,</span>
             <span className="block text-on-surface-variant">thoughtfully put together.</span>
           </h2>
@@ -135,63 +135,63 @@ export function Expertise() {
           ref={matrixRef}
           className="w-full rounded-lg border border-border-subtle bg-surface-container/60 dark:bg-surface-container/80 overflow-hidden divide-y divide-border-subtle will-change-transform"
         >
-            {SKILL_CATEGORIES.map((category) => {
-              const trackStyle = {
-                '--marquee-animation':
-                  category.direction === 'left' ? 'skills-marquee-left' : 'skills-marquee-right',
-                '--marquee-duration': `${category.durationSeconds}s`,
-              } as CSSProperties;
+          {SKILL_CATEGORIES.map((category) => {
+            const trackStyle = {
+              '--marquee-animation':
+                category.direction === 'left' ? 'skills-marquee-left' : 'skills-marquee-right',
+              '--marquee-duration': `${category.durationSeconds}s`,
+            } as CSSProperties;
 
-              const renderChips = (suffix: string) =>
-                category.items.map((skill) => {
-                  const skillKey = `${category.id}:${skill.name}`;
-                  const isHighlighted = hoveredSkill === skillKey;
-                  const isDimmed = hoveredSkill !== null && !isHighlighted;
+            const renderChips = (suffix: string) =>
+              category.items.map((skill) => {
+                const skillKey = `${category.id}:${skill.name}`;
+                const isHighlighted = hoveredSkill === skillKey;
+                const isDimmed = hoveredSkill !== null && !isHighlighted;
 
-                  return (
-                    <SkillChip
-                      key={`${skill.name}${suffix}`}
-                      skill={skill}
-                      isHighlighted={isHighlighted}
-                      isDimmed={isDimmed}
-                      onEnter={() => setHoveredSkill(skillKey)}
-                      onLeave={() => setHoveredSkill((prev) => (prev === skillKey ? null : prev))}
-                    />
-                  );
-                });
+                return (
+                  <SkillChip
+                    key={`${skill.name}${suffix}`}
+                    skill={skill}
+                    isHighlighted={isHighlighted}
+                    isDimmed={isDimmed}
+                    onEnter={() => setHoveredSkill(skillKey)}
+                    onLeave={() => setHoveredSkill((prev) => (prev === skillKey ? null : prev))}
+                  />
+                );
+              });
 
-              return (
-                <div
-                  key={category.id}
-                  className="skills-marquee-row flex flex-col sm:flex-row sm:items-center"
-                >
-                  <div className="sm:w-52 md:w-60 lg:w-64 shrink-0 px-gutter-md sm:px-gutter-lg py-gutter-sm sm:py-gutter-lg border-b sm:border-b-0 sm:border-r border-border-subtle/70 flex items-center">
-                    <span className="font-mono text-mono-xs md:text-mono-sm uppercase tracking-wider text-on-surface-variant">
-                      {category.label}
-                    </span>
-                  </div>
+            return (
+              <div
+                key={category.id}
+                className="skills-marquee-row flex flex-col sm:flex-row sm:items-center"
+              >
+                <div className="sm:w-52 md:w-60 lg:w-64 shrink-0 px-gutter-md sm:px-gutter-lg py-gutter-sm sm:py-gutter-lg border-b sm:border-b-0 sm:border-r border-border-subtle/70 flex items-center">
+                  <span className="font-mono text-mono-xs md:text-mono-sm uppercase tracking-wider text-on-surface-variant">
+                    {category.label}
+                  </span>
+                </div>
 
-                  <div className="flex-1 min-w-0 py-gutter-md sm:py-gutter-lg overflow-hidden relative skills-marquee-viewport">
-                    <div className="skills-marquee-track" style={trackStyle}>
-                      <div className="flex items-center gap-3 pr-3 shrink-0">
-                        {renderChips('')}
-                        <div className="skills-marquee-duplicate flex items-center gap-3 shrink-0" aria-hidden="true">
-                          {renderChips('-fill')}
-                        </div>
+                <div className="flex-1 min-w-0 py-gutter-md sm:py-gutter-lg overflow-hidden relative skills-marquee-viewport">
+                  <div className="skills-marquee-track" style={trackStyle}>
+                    <div className="flex items-center gap-3 pr-3 shrink-0">
+                      {renderChips('')}
+                      <div className="skills-marquee-duplicate flex items-center gap-3 shrink-0" aria-hidden="true">
+                        {renderChips('-fill')}
                       </div>
-                      <div
-                        className="skills-marquee-duplicate flex items-center gap-3 pr-3 shrink-0"
-                        aria-hidden="true"
-                      >
-                        {renderChips('-dup')}
-                        {renderChips('-dup-fill')}
-                      </div>
+                    </div>
+                    <div
+                      className="skills-marquee-duplicate flex items-center gap-3 pr-3 shrink-0"
+                      aria-hidden="true"
+                    >
+                      {renderChips('-dup')}
+                      {renderChips('-dup-fill')}
                     </div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

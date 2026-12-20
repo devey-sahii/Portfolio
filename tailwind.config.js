@@ -59,6 +59,10 @@ export default {
         mono: ['"Fira Code"', 'monospace'],
         script: ['"Bolding Script"', 'cursive'],
         calligraphy: ['"Brithany Calligraphy"', 'cursive'],
+        playfair: ['"Playfair Display"', 'Georgia', 'serif'],
+        cinzel: ['"Cinzel Decorative"', 'Georgia', 'serif'],
+        newsreader: ['"Newsreader"', 'Georgia', 'serif'],
+        oswald: ['"Oswald"', 'sans-serif'],
       },
       fontSize: {
         'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],

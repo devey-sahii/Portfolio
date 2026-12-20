@@ -47,11 +47,10 @@ function ContactCard({ channel, cardRef }: ContactCardProps) {
     >
       <div className="flex items-center justify-between gap-2">
         <span
-          className={`inline-flex items-center justify-center w-8 h-8 rounded-full border transition-colors duration-300 ${
-            channel.primary
-              ? 'border-accent/40 bg-accent/10 text-accent'
-              : 'border-border-subtle bg-surface text-on-surface-variant group-hover:border-accent/50 group-hover:text-accent'
-          }`}
+          className={`inline-flex items-center justify-center w-8 h-8 rounded-full border transition-colors duration-300 ${channel.primary
+            ? 'border-accent/40 bg-accent/10 text-accent'
+            : 'border-border-subtle bg-surface text-on-surface-variant group-hover:border-accent/50 group-hover:text-accent'
+            }`}
         >
           <Icon className="w-3.5 h-3.5" aria-hidden="true" />
         </span>
@@ -66,7 +65,7 @@ function ContactCard({ channel, cardRef }: ContactCardProps) {
         <span className="font-mono text-[10px] leading-none uppercase tracking-widest text-on-surface-variant/75">
           {channel.primary ? 'Primary' : 'Connect'}
         </span>
-        <span className="font-headline font-semibold text-base sm:text-[17px] text-on-surface group-hover:text-accent transition-colors duration-300">
+        <span className="font-oswald tracking-wide font-semibold text-base sm:text-[17px] text-on-surface group-hover:text-accent transition-colors duration-300">
           {channel.label}
         </span>
       </div>
@@ -370,7 +369,7 @@ export function Footer() {
       <footer className="relative md:sticky md:bottom-0 z-0 bg-surface overflow-x-clip transition-colors duration-200 border-t border-border-subtle/70">
         <div
           ref={footerInnerRef}
-          className="w-full page-gutter pt-24 sm:pt-28 lg:pt-28 pb-[max(5.5rem,calc(var(--safe-bottom)+5rem))] md:pb-8 flex flex-col gap-8 sm:gap-9 lg:gap-10 will-change-transform"
+          className="w-full page-gutter pt-20 sm:pt-24 lg:pt-24 pb-[max(5.5rem,calc(var(--safe-bottom)+5rem))] md:pb-6 flex flex-col gap-6 sm:gap-7 lg:gap-8 will-change-transform"
         >
           {/* 1. Main Contact Area — Two-Column Layout */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 lg:gap-12 items-start md:items-end">
@@ -383,7 +382,7 @@ export function Footer() {
                 06 — GET IN TOUCH
               </span>
 
-              <h2 className="font-headline font-bold text-[clamp(2.25rem,7vw,5rem)] leading-[1.1] tracking-tight text-on-surface text-balance">
+              <h2 className="font-cinzel font-bold text-[clamp(1.75rem,4.4vw,3.35rem)] tracking-tight text-on-surface text-balance">
                 <span className="block overflow-hidden pb-1.5 -mb-1.5">
                   <span ref={line1Ref} className="block will-change-transform">
                     Have a project?
@@ -398,7 +397,7 @@ export function Footer() {
 
               <p
                 ref={subcopyRef}
-                className="font-body text-body-md sm:text-body-lg text-on-surface-variant max-w-md lg:max-w-lg leading-relaxed text-pretty"
+                className="font-playfair text-body-md sm:text-body-lg text-on-surface-variant max-w-md lg:max-w-lg leading-relaxed text-pretty"
               >
                 Always open to interesting collaborations, innovative projects, and meaningful
                 conversations.
@@ -462,7 +461,7 @@ export function Footer() {
           {/* 3. Minimal Footer Bottom Bar */}
           <div ref={bottomRef} className="flex flex-col gap-4">
             <p className="text-center font-mono text-mono-sm text-on-surface-variant/80 tracking-wide">
-              Built with late night commits.
+              Brewed with late-night commits
             </p>
 
             <div className="pt-5 border-t border-border-subtle flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -483,7 +482,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => scrollTo(0)}
-                  className="hidden lg:inline-flex light-hover-pink-card group items-center gap-2 rounded-md border border-border-subtle bg-surface-container/60 px-3.5 py-2 font-label text-label-lg text-on-surface hover:border-accent hover:text-accent hover:bg-surface-container transition-all duration-300 ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="hidden lg:inline-flex light-hover-pink-card group items-center gap-2 rounded-md border border-border-subtle bg-surface-container/60 px-3.5 py-2 font-oswald tracking-wide text-label-lg text-on-surface hover:border-accent hover:text-accent hover:bg-surface-container transition-all duration-300 ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <ArrowUp
                     className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5"
@@ -508,7 +507,7 @@ export function Footer() {
               <button
                 type="button"
                 onClick={() => scrollTo(0)}
-                className="light-hover-pink-card group inline-flex items-center gap-2 rounded-md border border-border-subtle bg-surface-container/60 px-3.5 py-2 font-label text-label-lg text-on-surface hover:border-accent hover:text-accent hover:bg-surface-container transition-all duration-300 ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="light-hover-pink-card group inline-flex items-center gap-2 rounded-md border border-border-subtle bg-surface-container/60 px-3.5 py-2 font-oswald tracking-wide text-label-lg text-on-surface hover:border-accent hover:text-accent hover:bg-surface-container transition-all duration-300 ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <ArrowUp
                   className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5"

@@ -10,22 +10,22 @@ gsap.registerPlugin(ScrollTrigger);
 const ABOUT_PARAGRAPHS = [
   {
     text: "Based in Kolkata, India, I'm a software developer and UI/UX designer passionate about crafting thoughtful digital experiences and building products from the ground up.",
-    className: 'font-body font-semibold text-body-lg text-on-surface text-pretty',
+    className: 'font-playfair font-semibold text-body-lg text-on-surface text-pretty',
     targetColorVar: '--color-on-surface' as const,
   },
   {
     text: "I'm currently pursuing my Bachelor's in Computer Applications at RCC Institute of Information Technology (RCCIIT), with a focus on UI/UX design, frontend development, and exploring the intersection of technology and cybersecurity.",
-    className: 'font-body font-semibold text-body-md text-on-surface text-pretty',
+    className: 'font-playfair font-semibold text-body-md text-on-surface text-pretty',
     targetColorVar: '--color-on-surface' as const,
   },
   {
     text: 'Having won and received recognition at several hackathons and competitions, I enjoy taking on challenges that push me to think differently, experiment, and build better.',
-    className: 'font-body font-semibold text-body-md text-on-surface text-pretty',
+    className: 'font-playfair font-semibold text-body-md text-on-surface text-pretty',
     targetColorVar: '--color-on-surface' as const,
   },
   {
     text: "I'm always open to exciting internships, freelance projects, and collaborative opportunities where I can contribute, learn, and create something meaningful alongside like-minded people.",
-    className: 'font-body font-semibold text-body-md text-on-surface text-pretty',
+    className: 'font-playfair font-semibold text-body-md text-on-surface text-pretty',
     targetColorVar: '--color-on-surface' as const,
   },
 ];
@@ -225,7 +225,7 @@ export function About() {
               <span className="font-mono text-mono-sm text-accent uppercase">
                 01 — A LITTLE ABOUT ME
               </span>
-              <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface max-w-3xl text-balance">
+              <h2 className="font-cinzel text-display-lg-mobile md:text-display-lg text-on-surface max-w-3xl text-balance">
                 Curiosity drives me. Code brings ideas to life.
               </h2>
             </div>
@@ -265,12 +265,12 @@ export function About() {
                   <div key={stat.label} className="h-full min-w-0">
                     <div className="h-full bg-surface-container border border-border-subtle rounded p-2.5 sm:p-gutter-md xl:p-gutter-lg flex flex-col items-center justify-center text-center gap-1 sm:gap-gutter-sm">
                       <span
-                        className={`font-display text-[clamp(1.5rem,3.8vw,3rem)] leading-tight font-bold tabular-nums ${stat.accentColor === 'accent' ? 'text-accent' : 'text-blush dark:text-lime'
+                        className={`font-oswald text-[clamp(1.5rem,3.8vw,3rem)] leading-tight font-bold tabular-nums ${stat.accentColor === 'accent' ? 'text-accent' : 'text-blush dark:text-lime'
                           }`}
                       >
                         {stat.value}
                       </span>
-                      <span className="font-body text-[11px] leading-snug sm:text-body-md font-semibold text-on-surface-variant text-balance">
+                      <span className="font-oswald text-[11px] leading-snug sm:text-body-md font-semibold tracking-wide text-on-surface-variant text-balance">
                         {stat.label}
                       </span>
                     </div>

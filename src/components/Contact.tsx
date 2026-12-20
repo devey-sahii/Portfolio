@@ -9,7 +9,7 @@ export function Contact() {
           <div className="bg-surface-container border border-border-subtle rounded-md p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-7 flex flex-col gap-gutter-md">
             <span className="font-mono text-mono-sm text-accent uppercase">GET IN TOUCH</span>
-            <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            <h2 className="font-cinzel text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
               Have an idea? Let&apos;s make it happen.
             </h2>
             <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">

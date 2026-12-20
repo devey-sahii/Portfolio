@@ -223,10 +223,10 @@ export function ChatbotWindow({ onClose }: ChatbotWindowProps) {
             />
           </div>
           <div>
-            <p className="font-semibold text-sm text-on-surface">
+            <p className="font-oswald tracking-wide font-semibold text-sm text-on-surface">
               MOCHA
             </p>
-            <p className="text-xs opacity-60">Sahina's little portfolio companion</p>
+            <p className="font-newsreader text-xs opacity-60">Sahina's little portfolio companion</p>
           </div>
         </div>
 
@@ -243,7 +243,7 @@ export function ChatbotWindow({ onClose }: ChatbotWindowProps) {
       <div
         ref={messagesContainerRef}
         aria-live="polite"
-        className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y p-4 space-y-3"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y p-4 space-y-3 font-newsreader"
       >
         {messages.map((message, index) => (
           <div
@@ -322,7 +322,7 @@ export function ChatbotWindow({ onClose }: ChatbotWindowProps) {
           maxLength={1000}
           placeholder="Ask something about Sahina..."
           aria-label="Your message"
-          className="min-w-0 flex-1 bg-transparent text-sm text-on-surface outline-none placeholder:opacity-50"
+          className="min-w-0 flex-1 bg-transparent font-newsreader text-sm text-on-surface outline-none placeholder:opacity-50"
         />
 
         <button
