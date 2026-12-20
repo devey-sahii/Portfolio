@@ -1,4 +1,4 @@
-import { CONTACT_CHANNELS } from '../data/portfolio';
+import { CONTACT_CHANNELS, getEmailHref } from '../data/portfolio';
 import { Reveal } from './Reveal';
 
 export function Contact() {
@@ -17,14 +17,20 @@ export function Contact() {
               conversations.
             </p>
             <div className="pt-gutter-sm">
-              <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=sahina.parveen2505@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="light-hover-pink inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-primary text-on-primary rounded-sm font-label transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <span className="text-label-lg">Start a Conversation ↗</span>
-              </a>
+              {(() => {
+                const emailHref = getEmailHref();
+                const isExternal = emailHref.startsWith('http');
+                return (
+                  <a
+                    href={emailHref}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    className="light-hover-pink inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-primary text-on-primary rounded-sm font-label transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <span className="text-label-lg">Start a Conversation ↗</span>
+                  </a>
+                );
+              })()}
             </div>
           </div>
 

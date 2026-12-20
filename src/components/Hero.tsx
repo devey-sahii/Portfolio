@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useSmoothScroll } from '../context/SmoothScrollContext';
+import { getEmailHref } from '../data/portfolio';
 import { OrbitalSphere } from './OrbitalSphere';
 import { TypewriterText } from './TypewriterText';
 
@@ -11,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 const HERO_SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sahina-parveen-522a41396/', Icon: Linkedin },
   { label: 'GitHub', href: 'https://github.com/devey-sahii', Icon: Github },
-  { label: 'Email', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sahina.parveen2505@gmail.com', Icon: Mail },
+  { label: 'Email', href: getEmailHref(), Icon: Mail },
   { label: 'Instagram', href: 'https://www.instagram.com/gentlestorm__/', Icon: Instagram },
 ];
 

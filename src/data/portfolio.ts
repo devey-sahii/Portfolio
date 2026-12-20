@@ -256,8 +256,27 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
 ];
 
+export const CONTACT_EMAIL = 'sahina.parveen2505@gmail.com';
+export const GMAIL_WEB_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}`;
+export const MAILTO_EMAIL_URL = `mailto:${CONTACT_EMAIL}`;
+
+/**
+ * Returns `mailto:` on mobile/touch devices so tapping Email opens the native
+ * mail app's compose screen instead of mobile web `mail.google.com`, and the
+ * Gmail web compose URL on desktop browsers.
+ */
+export function getEmailHref(): string {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+    return GMAIL_WEB_COMPOSE_URL;
+  }
+  const isMobile =
+    /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (window.matchMedia?.('(hover: none) and (pointer: coarse)').matches ?? false);
+  return isMobile ? MAILTO_EMAIL_URL : GMAIL_WEB_COMPOSE_URL;
+}
+
 export const CONTACT_CHANNELS: ChannelItem[] = [
-  { label: 'Email', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sahina.parveen2505@gmail.com' },
+  { label: 'Email', href: getEmailHref() },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sahina-parveen-522a41396/' },
   { label: 'GitHub', href: 'https://github.com/devey-sahii' },
   { label: 'Instagram', href: 'https://www.instagram.com/gentlestorm__/' },
